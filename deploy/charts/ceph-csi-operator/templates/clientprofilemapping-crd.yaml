@@ -131,7 +131,7 @@ spec:
             description: ClientProfileMappingStatus defines the observed state of ClientProfileMapping
             type: object
         type: object
-    served: false
+    served: true
     storage: false
     subresources:
       status: {}
