@@ -20,17 +20,14 @@ import (
 	"crypto/tls"
 	"flag"
 	"fmt"
-	"maps"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 
 	// Import all Kubernetes client auth plugins (e.g. Azure, GCP, OIDC, etc.)
 	// to ensure that exec-entrypoint and run can make use of them.
 	_ "k8s.io/client-go/plugin/pkg/client/auth"
 
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
@@ -45,7 +42,6 @@ import (
 	csiv1 "github.com/ceph/ceph-csi-operator/api/v1"
 	csiv1alpha1 "github.com/ceph/ceph-csi-operator/api/v1alpha1"
 	"github.com/ceph/ceph-csi-operator/internal/controller"
-	"github.com/ceph/ceph-csi-operator/internal/migration"
 	"github.com/ceph/ceph-csi-operator/internal/utils"
 	//+kubebuilder:scaffold:imports
 )
@@ -60,7 +56,6 @@ func init() {
 
 	utilruntime.Must(csiv1alpha1.AddToScheme(scheme))
 	utilruntime.Must(csiv1.AddToScheme(scheme))
-	utilruntime.Must(apiextensionsv1.AddToScheme(scheme))
 	//+kubebuilder:scaffold:scheme
 }
 
@@ -225,24 +220,6 @@ func main() {
 		os.Exit(1)
 	}
 	//+kubebuilder:scaffold:builder
-
-	if err := mgr.Add(&migration.StoredVersionMigrator{
-		Client:     mgr.GetClient(),
-		APIReader:  mgr.GetAPIReader(),
-		Namespaces: slices.Collect(maps.Keys(defaultNamespaces)),
-		Group:      csiv1.GroupVersion.Group,
-		Resources: []string{
-			"cephconnections",
-			"clientprofilemappings",
-			"clientprofiles",
-			"drivers",
-			"operatorconfigs",
-		},
-		RemoveVersion: "v1alpha1",
-	}); err != nil {
-		setupLog.Error(err, "unable to add stored version migrator to manager")
-		os.Exit(1)
-	}
 
 	if metricsCertWatcher != nil {
 		setupLog.Info("Adding metrics certificate watcher to manager")
