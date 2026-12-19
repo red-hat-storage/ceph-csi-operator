@@ -4,7 +4,7 @@ metadata:
   annotations:
     alm-examples: '[]'
     capabilities: Basic Install
-    createdAt: "2026-12-07T09:36:05Z"
+    createdAt: "2026-12-19T08:08:45Z"
     olm.skipRange: ""
     operators.operatorframework.io/builder: operator-sdk-v1.42.3
     operators.operatorframework.io/operator-type: non-standalone
@@ -271,8 +271,6 @@ spec:
           - secrets
           verbs:
           - get
-          - list
-          - watch
         - apiGroups:
           - ""
           resources:
@@ -832,7 +830,6 @@ spec:
           - secrets
           verbs:
           - get
-          - list
         - apiGroups:
           - ""
           resources:
@@ -1132,8 +1129,6 @@ spec:
           - secrets
           verbs:
           - get
-          - list
-          - watch
         - apiGroups:
           - ""
           resources:
